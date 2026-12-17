@@ -384,3 +384,8 @@ reports/
 # Temporary folders
 tmp/
 temp/kotlin_projects/shopapp.zip
+*.zip
+build/
+.gradle/
+*.zip
+*.zip
