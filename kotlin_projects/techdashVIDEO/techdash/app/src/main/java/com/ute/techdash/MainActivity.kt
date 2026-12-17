@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun TechDashApp() {
     val navController = rememberNavController()
-    var modoEventosMp by remember { mutableStateOf(false) }
+    var modoCalificacionNotas by remember { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxSize()) {
         Surface(tonalElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
@@ -75,19 +75,19 @@ fun TechDashApp() {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 FilterChip(
-                    selected = !modoEventosMp,
-                    onClick = { modoEventosMp = false },
+                    selected = !modoCalificacionNotas,
+                    onClick = { modoCalificacionNotas = false },
                     label = { Text("Modo Base") }
                 )
                 FilterChip(
-                    selected = modoEventosMp,
-                    onClick = { modoEventosMp = true },
-                    label = { Text("Eventos & Conferencias (_mp)") }
+                    selected = modoCalificacionNotas,
+                    onClick = { modoCalificacionNotas = true },
+                    label = { Text("Sistema de calificación de notas") }
                 )
             }
         }
 
-        if (modoEventosMp) {
+        if (modoCalificacionNotas) {
             NavGraphMp(modifier = Modifier.weight(1f))
         } else {
             NavHost(

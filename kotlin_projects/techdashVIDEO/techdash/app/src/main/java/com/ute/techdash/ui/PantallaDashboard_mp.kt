@@ -16,7 +16,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudQueue
 import androidx.compose.material.icons.filled.Dashboard
-import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.Grade
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.LocationOn
@@ -51,29 +51,29 @@ private data class DestinoMp(
 )
 
 /**
- * Dashboard principal del modo _mp enfocado en la gestión de eventos,
- * conferencias, salas, aforos y acreditaciones.
+ * Dashboard principal del modo _mp enfocado en el Sistema de Calificación de Notas,
+ * materias, evaluaciones, reportes y notificaciones académicas.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaDashboardMp(navController: NavController) {
     val destinos = listOf(
-        DestinoMp("streaming_mp", "Streaming Salas", "Salas en vivo y ponencias VOD", Icons.Default.LiveTv),
-        DestinoMp("audio_mp", "Audio Ponencias", "Podcasts y charlas grabadas", Icons.Default.Headphones),
-        DestinoMp("multimedia_mp", "Credenciales", "Cámara QR y galería de salas", Icons.Default.PermMedia),
-        DestinoMp("notificaciones_mp", "Alertas Evento", "Aforo, check-in y cambios de sala", Icons.Default.NotificationsActive),
-        DestinoMp("fcm_mp", "Push Congreso", "Topics por track y sala (FCM)", Icons.Default.CloudQueue),
-        DestinoMp("gps_mp", "Sede GPS", "Ubicación de pabellones y puertas", Icons.Default.LocationOn),
-        DestinoMp("sensores_mp", "Ambiente Sala", "Iluminación de auditorio y atril", Icons.Default.Sensors),
-        DestinoMp("hardware_mp", "Terminal Staff", "Conectividad check-in y sensores", Icons.Default.Dashboard),
-        DestinoMp("permisos_mp", "Permisos Staff", "Cámara, ubicación y alertas", Icons.Default.Security),
-        DestinoMp("ajustes_mp", "Ajustes Evento", "Puerta asignada, turno y aforo", Icons.Default.Settings)
+        DestinoMp("streaming_mp", "Clases en Vivo", "Tutorías y revisiones grabadas", Icons.Default.LiveTv),
+        DestinoMp("audio_mp", "Audio Retroalimentación", "Notas de voz y resúmenes de clase", Icons.Default.Headphones),
+        DestinoMp("multimedia_mp", "Evidencias y Actas", "Escaneo de exámenes y respaldo", Icons.Default.PermMedia),
+        DestinoMp("notificaciones_mp", "Alertas de Notas", "Publicación de calificaciones y fechas", Icons.Default.NotificationsActive),
+        DestinoMp("fcm_mp", "Avisos Académicos", "Notificaciones por materia y paralelo", Icons.Default.CloudQueue),
+        DestinoMp("gps_mp", "Ubicación Campus", "Aulas, laboratorios y facultades", Icons.Default.LocationOn),
+        DestinoMp("sensores_mp", "Ambiente Aula", "Control de iluminación en evaluaciones", Icons.Default.Sensors),
+        DestinoMp("hardware_mp", "Terminal Docente", "Estado de red y registro de notas", Icons.Default.Dashboard),
+        DestinoMp("permisos_mp", "Permisos Académicos", "Cámara, ubicación y notificaciones", Icons.Default.Security),
+        DestinoMp("ajustes_mp", "Ajustes del Sistema", "Período lectivo, ponderación y escalas", Icons.Default.Settings)
     )
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("TechDash · Eventos & Conferencias", fontWeight = FontWeight.Bold) },
+                title = { Text("TechDash · Sistema de Notas", fontWeight = FontWeight.Bold) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -95,7 +95,7 @@ fun PantallaDashboardMp(navController: NavController) {
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Default.Event,
+                        imageVector = Icons.Default.Grade,
                         contentDescription = null,
                         modifier = Modifier.size(36.dp),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer
@@ -104,13 +104,13 @@ fun PantallaDashboardMp(navController: NavController) {
             }
             Spacer(Modifier.height(12.dp))
             Text(
-                text = "Panel de Conferencias (_mp)",
+                text = "Sistema de Calificación de Notas",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
             Text(
-                text = "Salas, aforos, ponentes, acreditaciones y streaming",
+                text = "Gestión de materias, evaluaciones, promedios y actas",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -139,33 +139,3 @@ fun PantallaDashboardMp(navController: NavController) {
                             Surface(
                                 shape = MaterialTheme.shapes.large,
                                 color = MaterialTheme.colorScheme.secondaryContainer,
-                                modifier = Modifier.size(46.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = destino.icono,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(24.dp),
-                                        tint = MaterialTheme.colorScheme.onSecondaryContainer
-                                    )
-                                }
-                            }
-                            Text(
-                                text = destino.titulo,
-                                fontWeight = FontWeight.SemiBold,
-                                style = MaterialTheme.typography.titleSmall,
-                                textAlign = TextAlign.Center
-                            )
-                            Text(
-                                text = destino.descripcion,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                textAlign = TextAlign.Center
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
